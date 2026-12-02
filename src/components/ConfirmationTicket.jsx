@@ -1,0 +1,77 @@
+﻿import { motion } from "framer-motion";
+import { salon } from "../data/salonConfig";
+import { Scissors, Stamp } from "lucide-react";
+
+export default function ConfirmationTicket({ service, date, time, customerName, bookingId }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 24, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.6, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+      className="w-full max-w-lg mx-auto"
+    >
+      <div className="relative bg-surf-1 rounded-[28px] shadow-[0_20px_80px_rgba(0,0,0,0.18)] overflow-hidden border border-border">
+        <div className="h-1 bg-gradient-to-r from-accent via-accent-d to-accent" />
+
+        <div className="flex flex-col sm:flex-row">
+          <div className="flex-1 p-8 sm:p-9">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-9 h-9 rounded-full bg-accent/10 flex items-center justify-center">
+                <Scissors className="h-4 w-4 text-accent" />
+              </div>
+              <span className="font-display text-[20px] text-t-prime font-medium">{salon.name}</span>
+            </div>
+
+            <div className="space-y-5 text-sm">
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-t-sub font-bold">Service</span>
+                <p className="font-semibold text-t-prime mt-1.5 text-[15px]">{service.name}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-5">
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-t-sub font-bold">Date</span>
+                  <p className="font-semibold text-t-prime mt-1.5 text-[14px]">{date}</p>
+                </div>
+                <div>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-t-sub font-bold">Time</span>
+                  <p className="font-semibold text-t-prime mt-1.5 text-[14px]">{time}</p>
+                </div>
+              </div>
+              <div>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-t-sub font-bold">Guest</span>
+                <p className="font-semibold text-t-prime mt-1.5 text-[14px]">{customerName}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden sm:block relative w-px">
+            <div className="absolute inset-y-0 -left-px border-l-2 border-dashed border-border" />
+            <div className="absolute -top-3 -left-3 w-6 h-6 rounded-full bg-surf-1" />
+            <div className="absolute -bottom-3 -left-3 w-6 h-6 rounded-full bg-surf-1" />
+          </div>
+          <div className="sm:hidden relative h-px mx-8">
+            <div className="absolute inset-x-0 top-0 border-t-2 border-dashed border-border" />
+            <div className="absolute -left-3 -top-3 w-6 h-6 rounded-full bg-surf-1" />
+            <div className="absolute -right-3 -top-3 w-6 h-6 rounded-full bg-surf-1" />
+          </div>
+
+          <div className="sm:w-40 flex flex-row sm:flex-col items-center justify-center gap-3 p-6 sm:p-6 bg-surf-2/50">
+            <div className="relative">
+              <Stamp className="h-9 w-9 text-accent/30 rotate-[-15deg]" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-[9px] font-bold text-accent/60 tracking-wider">VF</span>
+              </div>
+            </div>
+            <div className="text-center">
+              <p className="text-[9px] uppercase tracking-[0.2em] text-t-sub font-bold">Ref</p>
+              <p className="font-mono text-[13px] font-bold text-t-prime mt-0.5">{bookingId}</p>
+            </div>
+            <p className="text-[9px] text-t-sub text-center hidden sm:block leading-tight mt-1 italic font-light">
+              {salon.tagline}
+            </p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
